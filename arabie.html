@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="itqan4all.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Arabie au temps du Prophète ﷺ</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="i18n.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#f3e6cc;color:#2e2012;font:16px/1.5 Alegreya,serif;overflow:hidden}
+#map{position:fixed;inset:0}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:linear-gradient(#f3e6ccf2,#f3e6cc00)}
+.bar h1{font:700 22px/1.1 Almendra,serif;margin:0 10px 0 0;color:#0e5a3a}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #2e2012;border-radius:18px;background:#fbf6ea;color:#2e2012;text-decoration:none;font:500 14px Alegreya,serif;cursor:pointer}
+.pill:hover{background:#efe2c4}
+#langsel select{min-height:36px;border-radius:18px;border:1px solid #2e2012;background:#fbf6ea;color:#2e2012;font:500 14px Alegreya,serif;padding:0 10px}
+.help{position:fixed;left:14px;bottom:12px;z-index:5;max-width:560px;font-size:13px;background:#fbf6eadd;border-radius:10px;padding:8px 12px;box-shadow:0 2px 10px #0002}
+.arb{position:relative;overflow:hidden}
+.arb canvas{display:block;cursor:grab}
+.arb-lab{position:absolute;inset:0;pointer-events:none}
+.arb-lab div{position:absolute;left:0;top:0;transform-origin:0 0;text-align:center;white-space:nowrap;line-height:1.05;text-shadow:0 0 3px #fff8e6,0 0 3px #fff8e6,0 0 7px #fff8e6}
+.arb-lab b{display:block}.arb-lab i{display:block;font-style:italic}
+.arb-c b{font:700 19px Almendra,serif;color:#3a2210}.arb-c i{font:13px Alegreya,serif;color:#5b4632}
+.arb-c:after{content:"";display:block;width:7px;height:7px;margin:3px auto 0;border-radius:50%;background:#8a1e14;box-shadow:0 0 0 1.5px #fff8e6}
+.arb-r b{font:700 22px Almendra,serif;letter-spacing:.12em;color:rgba(70,40,20,.8);text-transform:uppercase}.arb-r i{font:14px Alegreya,serif;color:rgba(70,40,20,.78)}
+.arb-m b{font:italic 700 21px Almendra,serif;letter-spacing:.06em;color:#1f5872}.arb-m i{font:14px Alegreya,serif;color:#2d6a85}
+.arb-e b{font:700 24px Almendra,serif;letter-spacing:.16em;color:rgba(120,30,20,.6);text-transform:uppercase}
+[dir=rtl] .arb-lab b{font-family:"Katibeh",Amiri,serif;font-weight:400;letter-spacing:0;text-transform:none}
+[dir=rtl] .arb-lab i{font-family:Amiri,serif;font-style:normal}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar"><h1 data-t="arb_title">L'Arabie au temps du Prophète ﷺ</h1>
+<a class="pill" id="back" href="index.html" data-t="arb_back">← Retour aux chapitres</a>
+<button class="pill" data-v="south" data-t="arb_v_south">Péninsule</button>
+<button class="pill" data-v="hijaz" data-t="arb_v_hijaz">Hijaz</button>
+<button class="pill" data-v="sham" data-t="arb_v_sham">Shâm et Palestine</button>
+<button class="pill" data-v="north" data-t="arb_v_north">Vue du nord</button>
+<button class="pill" data-v="top" data-t="arb_v_top">Vue de haut</button>
+<span id="langsel"></span></div>
+<p class="help"><span data-t="arb_help">Glisser : tourner · Clic droit ou deux doigts : déplacer · Molette ou pincer : zoomer.</span> <span data-t="arb_note">Noms anciens en grand, noms actuels en petit. Relief réel (exagéré), eaux du VIIe siècle.</span></p>
+<script src="three.min.js"></script><script src="carte-data.js"></script><script src="arabie-noms.js"></script><script src="arabie.js"></script>
+<script>
+(async()=>{const L=window.LANG||'fr';const m=location.hash.match(/ch-(\d+)/);if(m)document.getElementById('back').href='index.html#ch-'+m[1];
+const a=await ARABIE(document.getElementById('map'),{lang:L,view:'south'});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>a.view(b.dataset.v));window.ARB=a})();
+</script>
+</body>
+</html>

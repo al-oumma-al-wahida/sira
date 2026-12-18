@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="itqan4all.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sîra : chapitres longs</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#3a2412;--gold:#d9b25a;--sie:#b08a2e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0a06;color:#f5ead2;font-family:"AZW","Alegreya",Georgia,serif}
+[dir=rtl] body{font-family:"AZW","Scheherazade New","Amiri",serif}
+[dir=rtl] #intro h2,[dir=rtl] .scroll-txt h3,[dir=rtl] #viz #vt{font-family:"AZW","Katibeh","Amiri",serif;font-weight:400}
+[dir=rtl] #top .t,[dir=rtl] #roll .lbl,[dir=rtl] #go,[dir=rtl] #menu .ev b,[dir=rtl] #menu .chs a,[dir=rtl] .play{font-family:"AZW","Scheherazade New","Amiri",serif}
+[dir=rtl] .scroll-txt{font-size:clamp(21px,1.65vw,27px);line-height:1.85}
+[dir=rtl] #cap h1,[dir=rtl] .scroll-txt h2,[dir=rtl] #menu h2{font-size:1.15em}
+#stage{position:fixed;inset:0;overflow:hidden}
+.bg{position:absolute;inset:-4%;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}
+.bg.on{opacity:1}
+.bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.bg.k1 img{animation-name:kb1}.bg.k2 img{animation-name:kb2}.bg.k3 img{animation-name:kb3}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@keyframes kb1{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1.02) translate(-1%,0)}}
+@keyframes kb2{from{transform:scale(1.03) translate(-2%,1%)}to{transform:scale(1.15) translate(2%,-1%)}}
+@keyframes kb3{from{transform:scale(1.15) translate(0,-2%)}to{transform:scale(1.04) translate(0,1%)}}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,6,2,.55) 100%),linear-gradient(180deg,rgba(10,6,2,.55) 0,transparent 18%,transparent 60%,rgba(10,6,2,.75) 100%)}
+#dust{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+#ldr{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0a06;color:#e9c46a;font:italic 18px "Alegreya",serif;transition:opacity .6s;pointer-events:none}#ldr.off{opacity:0}#ldr i{width:46px;height:46px;border-radius:50%;border:3px solid rgba(233,196,106,.25);border-top-color:#e9c46a;animation:ldr 1s linear infinite}@keyframes ldr{to{transform:rotate(360deg)}}
+#fb{position:fixed;inset:0;z-index:35;background:rgba(8,5,2,.72);display:flex;align-items:center;justify-content:center}#fb[hidden]{display:none}
+#fb .fbw{position:relative;width:min(640px,92vw);background:#f3e6c4 linear-gradient(#f6ecd2,#e9d6a8);color:#3b2412;border-radius:10px;padding:26px 34px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#fb h2{font:700 32px "Almendra","Alegreya",serif;color:#5a2e0e;margin:0 0 6px}#fb p{margin:.4em 0;font-size:17px;line-height:1.5}
+#fb .fbx{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:0;background:#5a2e0e;color:#fff;font-size:20px;cursor:pointer}
+#fb .fbst{display:flex;gap:6px;margin:10px 0}#fb .fbst button{font-size:30px;background:none;border:0;cursor:pointer;color:#b9a27a;padding:0 2px}#fb .fbst button.on{color:#c98a1a}
+#fb textarea{width:100%;box-sizing:border-box;border:1px solid #a07c45;border-radius:8px;background:rgba(255,252,242,.85);padding:10px;font:17px/1.5 "Alegreya",serif;color:#2b1608;resize:vertical}
+#fb .fbb{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}#fb .pill{display:inline-block;border:0;border-radius:20px;padding:9px 18px;font:600 16px "Alegreya",serif;cursor:pointer;text-decoration:none;background:#0e5a3a;color:#fff}#fb #fbcopy{background:#7a5326}
+#fb .fbad{font:600 15px "Alegreya Sans",sans-serif;direction:ltr;text-align:start;color:#5a2e0e}#fb .fbn{font-size:14px;color:#6b5133}
+[dir=rtl] #fb h2{font-family:"AZW","Katibeh","Amiri",serif;font-weight:400}[dir=rtl] #fb p,[dir=rtl] #fb textarea,[dir=rtl] #fb .pill{font-family:"AZW","Scheherazade New","Amiri",serif}[dir=rtl] #fb .fbad{text-align:right}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 26px;z-index:5;font-size:15px}
+#top a,#top button{color:#f5ead2;text-decoration:none;background:rgba(20,12,4,.45);border:1px solid rgba(245,234,210,.35);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer;backdrop-filter:blur(4px)}
+#top .shaklbtn[aria-pressed=true]{background:rgba(176,138,46,.75)}
+#top a:hover,#top button:hover{background:rgba(176,138,46,.7)}
+#top .t{flex:1;text-align:center;font:600 17px "Almendra","Alegreya",serif;letter-spacing:.04em;text-shadow:0 2px 8px #000;opacity:.9}
+#langsel select{-webkit-appearance:none;appearance:none;background:rgba(20,12,4,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5ead2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center/12px 8px;color:#f5ead2;border:1px solid rgba(245,234,210,.35);border-radius:20px;padding:7px 42px 7px 18px;font:inherit;cursor:pointer}
+[dir=rtl] #langsel select{background-position:left 18px center;padding:7px 18px 7px 42px}
+#langsel option{color:#000}
+#ambbtn{display:none}
+#cap{position:fixed;left:6vw;bottom:25vh;max-width:min(60vw,900px);z-index:3;transition:opacity .9s,transform .9s}
+#cap.hide{opacity:0;transform:translateY(16px)}
+#cap small{display:block;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 6px #000}
+#cap h1{margin:.15em 0 0;font:700 clamp(34px,4.6vw,72px)/1.05 "Almendra","Alegreya",serif;text-shadow:0 3px 18px rgba(0,0,0,.85);color:#fff6e0}
+[dir=rtl] #cap{left:auto;right:6vw}
+[dir=rtl] #cap h1,[dir=rtl] .scroll-txt h2{font-family:"AZW","Katibeh","Amiri",serif;font-weight:400}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:4;width:64px;height:64px;border-radius:50%;border:1px solid rgba(245,234,210,.4);background:rgba(20,12,4,.4);color:#f5ead2;font-size:30px;cursor:pointer;backdrop-filter:blur(4px)}
+.nav:hover{background:rgba(176,138,46,.75)}
+#prev{left:22px}#next{right:22px}
+[dir=rtl] #prev{left:auto;right:22px}[dir=rtl] #next{right:auto;left:22px}
+#dots{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(245,234,210,.35);cursor:pointer}
+#dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#hint{position:fixed;right:24px;bottom:18px;font-size:13px;opacity:.55;z-index:4}
+/* parchemin (mécanique du fichier de Karim) */
+#scroll{position:fixed;left:50%;top:50%;z-index:6;width:min(92vw,90vh,1100px);aspect-ratio:1;transform:translate(-50%,-50%) translateY(37vh) scale(.62);transition:transform .94s cubic-bezier(.42,0,.16,1)}
+#scroll.open{transform:translate(-50%,-50%)}
+#scroll{pointer-events:none}#roll,#scroll.open .scroll-txt,#scroll.open #x{pointer-events:auto}
+#roll{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;clip-path:inset(38.85% 0);transition:clip-path .94s cubic-bezier(.42,0,.16,1);filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+#roll span{position:absolute;inset:0;background:url(rouleau-chevre.webp) center/100% 100% no-repeat;pointer-events:none;transition:transform .94s cubic-bezier(.42,0,.16,1)}
+#roll .paper{transform:translateY(38.85%)}
+#roll .rl{transform:translateY(-38.85%);clip-path:inset(88.6% 0 0)}
+#scroll.open #roll{clip-path:inset(0);cursor:default}
+#scroll.open #roll,#scroll.open #roll:hover{filter:none}
+#scroll.open #roll .paper{filter:none}
+.scroll-txt:focus,.scroll-txt:focus-visible,#roll:focus{outline:none}
+#roll:focus-visible{outline:none}
+.scroll-txt{scrollbar-gutter:stable}
+#scroll.open #roll span{transform:translateY(0)}
+#roll .lbl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 clamp(15px,1.5vw,20px) "Almendra","Alegreya",serif;color:var(--ink);background:none;pointer-events:none;transition:opacity .3s;letter-spacing:.06em}
+#scroll.open .lbl{opacity:0}
+#roll:not(:disabled):hover{filter:drop-shadow(0 0 18px rgba(217,178,90,.8)) drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.scroll-txt{position:absolute;top:13.5%;bottom:13.5%;left:10%;right:11.5%;overflow:auto;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .4s;padding:0 10px 10px;font-size:clamp(16px,1.25vw,20px);line-height:1.6;scrollbar-width:thin;scrollbar-color:#a07c45 transparent}
+#scroll.open .scroll-txt{opacity:1;visibility:visible;transition-delay:.75s}
+.scroll-txt h2{font:700 clamp(22px,2vw,32px)/1.15 "Almendra","Alegreya",serif;color:#5a2e0e;text-align:center;margin:.4em 0 .6em}
+.scroll-txt h2::after{content:"";display:block;width:120px;height:2px;margin:.4em auto 0;background:linear-gradient(90deg,transparent,#8a5a24,transparent)}
+.scroll-txt p{margin:0 0 .8em}
+.scroll-txt .src{font-size:.82em;font-style:italic;color:#6b4a26;border-top:1px solid rgba(110,70,30,.3);padding-top:.5em}
+.scroll-txt .ar{font-family:"AZW","Scheherazade New","Amiri",serif;font-size:1.5em;direction:rtl;text-align:right;line-height:1.9;color:#2b1608}
+.scroll-txt .v{margin:0 0 1.1em;padding-bottom:.8em;border-bottom:1px dashed rgba(110,70,30,.35)}
+.scroll-txt h3{font:700 1.1em "Almendra","Alegreya",serif;color:#5a2e0e;margin:1em 0 .4em}
+.scroll-txt ul{margin:0 0 .8em;padding-inline-start:1.2em}.scroll-txt li{margin:0 0 .4em}
+.scroll-txt .g{font-size:.9em;color:#6b4a26}
+.scroll-txt .lvl{display:flex;gap:8px;justify-content:center;margin:0 0 1em}
+.scroll-txt .lvl button,.scroll-txt .qc button{font:inherit;font-size:.95em;border:1px solid #8a5a24;background:rgba(255,250,235,.6);color:#3a2412;border-radius:16px;padding:5px 14px;cursor:pointer}
+.scroll-txt .lvl button[aria-pressed=true]{background:#5a2e0e;color:#fff}
+.scroll-txt .qz{margin:0 0 1em}.scroll-txt .qc{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.scroll-txt .qc button{text-align:start;border-radius:10px}
+.scroll-txt .qc button.ok{background:#0e5a3a;color:#fff;border-color:#0e5a3a}.scroll-txt .qc button.ko{opacity:.55}
+.scroll-txt .qc button.ko.pick{background:#8e3a14;color:#fff;opacity:1}
+.scroll-txt .ex{font-size:.88em;font-style:italic;color:#6b4a26;margin:.4em 0 0}
+.scroll-txt .pnav{display:flex;justify-content:space-between;gap:10px;margin:1.6em 0 0}.scroll-txt .pnav button{font:inherit;font-size:.95em;border:1px solid #8a5a24;background:#5a2e0e;color:#fff;border-radius:18px;padding:6px 18px;cursor:pointer}.scroll-txt .pnav button[data-nav="1"]{margin-inline-start:auto}.scroll-txt .pnav button:hover{background:#7a4416}
+.scroll-txt .toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:1.4em 0 .4em;padding-top:.8em;border-top:1px solid rgba(110,70,30,.35)}
+.scroll-txt .toc button{font:inherit;font-size:.8em;border:1px solid #8a5a24;background:rgba(255,250,235,.5);color:#5a2e0e;border-radius:14px;padding:3px 11px;cursor:pointer}
+.scroll-txt .toc button[aria-current=true],.scroll-txt .toc button:hover{background:#5a2e0e;color:#fff}
+.scroll-txt .score{text-align:center;font-weight:700;color:#0e5a3a}
+.play{font:600 .8em "Alegreya Sans","Alegreya",sans-serif;color:#fff;background:#0e5a3a;border:0;border-radius:1em;width:2em;height:2em;padding:0;cursor:pointer;vertical-align:middle;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.play .ic{width:1em;height:1em;fill:currentColor;display:block}
+.play[aria-pressed=true]{background:#b08a2e}
+.vref{white-space:nowrap}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:1em 0}
+.btnrow a,.btnrow button{border:0;font:inherit;cursor:pointer;color:#fff;background:#5a2e0e;border-radius:18px;padding:7px 18px;text-decoration:none}
+.btnrow a:hover,.btnrow button:hover{background:#b08a2e}
+#x{position:absolute;top:3%;right:1%;width:44px;height:44px;border-radius:50%;border:0;background:#5a2e0e;color:#fff;font-size:22px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
+#scroll.open #x{opacity:1;visibility:visible;transition-delay:.8s}
+#veil{position:fixed;inset:0;z-index:4;background:rgba(8,5,2,.45);opacity:0;pointer-events:none;transition:opacity .8s}
+#veil.on{opacity:1;pointer-events:auto}
+/* écran d'entrée */
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(10,6,2,.35),rgba(10,6,2,.88));transition:opacity 1.2s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .k{font:400 clamp(32px,3.4vw,52px) "Katibeh","Amiri",serif;color:var(--gold)}
+#intro h2{font:700 clamp(36px,5vw,80px)/1.05 "Almendra","Alegreya",serif;margin:.2em 0;color:#fff6e0;text-shadow:0 4px 24px #000}
+#intro p{max-width:760px;margin:0 auto 1.4em;font-size:clamp(17px,1.4vw,22px);opacity:.9;padding:0 20px}
+#go{font:700 20px "Almendra","Alegreya",serif;color:#2b1608;background:linear-gradient(180deg,#f0d48a,#c99a3c);border:0;border-radius:30px;padding:14px 36px;cursor:pointer;box-shadow:0 0 30px rgba(217,178,90,.5)}
+#go:hover{filter:brightness(1.1)}
+.saw{font-family:"AZW","Scheherazade New",Amiri,serif}
+#viz{position:fixed;inset:0;z-index:9;background:rgba(10,6,2,.94);display:flex;flex-direction:column;padding:14px 22px 18px}
+#viz[hidden]{display:none}
+#viz .vbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#viz #vt{flex:1;font:700 24px "Almendra","Alegreya",serif;color:#fff6e0}
+#viz button{color:#f5ead2;background:rgba(20,12,4,.6);border:1px solid rgba(245,234,210,.4);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer}
+#viz button.on,#viz button:hover{background:rgba(176,138,46,.8)}
+#viz #vx{width:44px;height:44px;padding:0;font-size:22px;border-radius:50%}
+#vbox{flex:1;position:relative;border-radius:12px;overflow:hidden;background:#1a120a}
+#vbox>canvas,#vbox>.gal{width:100%;height:100%}
+#vbox .k3lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#vbox .k3lab span{position:absolute;transform:translate(-50%,-100%);background:rgba(255,250,235,.92);color:#3b2a18;border:1px solid #b89a6a;border-radius:4px;padding:2px 6px;font-size:13px;white-space:nowrap}
+#vbox .c3bar{position:absolute;top:10px;left:10px;display:flex;gap:8px;z-index:2}#vbox .c3bar .pill{color:#f5ead2;background:rgba(20,12,4,.6);border:1px solid rgba(245,234,210,.4);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+#vbox .c3help{position:absolute;bottom:8px;left:12px;margin:0;font-size:14px;opacity:.85}
+#vbox .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px;overflow:auto;padding:12px;height:100%;box-sizing:border-box}
+#vbox .gal figure{margin:0}#vbox .gal img{width:100%;border-radius:8px;display:block}#vbox .gal figcaption{font-size:15px;opacity:.85;margin-top:4px}
+#vtxt{margin:10px 0 0;max-width:1100px;font-size:16px;opacity:.85}
+#vbox .g{padding:20px}
+/* menu des chapitres (frise) */
+#menu{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(10,6,2,.55),rgba(10,6,2,.92));opacity:0;pointer-events:none;transition:opacity .8s}
+#menu.on{opacity:1;pointer-events:auto}
+#menu .mw{width:min(1180px,92vw);max-height:90vh;overflow:auto;text-align:center;padding:10px 20px}
+#menu .k{font:400 clamp(30px,3vw,46px) "Katibeh","Amiri",serif;color:var(--gold)}
+#menu h2{font:700 clamp(34px,4vw,62px)/1.05 "Almendra","Alegreya",serif;margin:.1em 0 .1em;color:#fff6e0;text-shadow:0 4px 24px #000}
+#menu .sub{opacity:.85;margin:0 0 22px;font-size:19px}
+#menu .tl{position:relative;height:74px;margin:0 2% 8px}
+#menu .bar{position:absolute;left:0;right:0;bottom:8px;height:10px;display:flex;border-radius:5px;overflow:hidden}
+#menu .bar i{display:block;height:100%}
+#menu .ev{position:absolute;bottom:8px;width:0;height:56px;border-left:2px solid var(--gold);color:#f5ead2;text-decoration:none}
+#menu .ev b{position:absolute;top:0;left:0;transform:translateX(-50%);white-space:nowrap;font:600 15px "Alegreya",serif;background:rgba(20,12,4,.7);border:1px solid rgba(217,178,90,.6);border-radius:14px;padding:3px 12px}
+#menu .ev b i{font-style:normal;color:var(--gold)}
+body.mopen #scroll,body.mopen #cap,body.mopen .nav,body.mopen #dots,body.mopen #hint{visibility:hidden}
+#menu .ev.ev2 b{top:26px}
+#menu .ev:hover b{background:rgba(176,138,46,.85);color:#1a0f05}
+#menu .chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0 8px}
+#menu .chs a{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;text-decoration:none;font:600 16px "Alegreya",serif;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+#menu .chs a:hover,#menu .chs a:focus-visible{transform:scale(1.15);box-shadow:0 0 14px rgba(217,178,90,.8);outline:none}
+.e0{background:#e9dfc3;color:#3a2412}.e1{background:#7a5a3c;color:#fff6e0}.e2{background:#0e5a3a;color:#fff6e0}
+#menu .chs a.e5{background:rgba(20,12,4,.5);border:1px dashed #d9b25a;color:#f5ead2}
+#menu .chs a.cur{box-shadow:0 0 0 3px #d9b25a}
+#menu .mcap{min-height:56px;font-size:19px}
+#menu .mcap b{display:block;font:700 22px "Almendra","Alegreya",serif;color:#fff6e0}
+#menu .mcap span{opacity:.75;font-size:15px}
+#menu .eleg{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px;opacity:.9;margin:6px 0 16px}
+#menu .eleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px}
+#menu .eleg i.e5{border:1px dashed #d9b25a}
+#menu .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#menu .links a,#menu .links button{color:#f5ead2;text-decoration:none;background:rgba(20,12,4,.45);border:1px solid rgba(245,234,210,.4);border-radius:20px;padding:8px 18px;font:inherit;font-size:16px;cursor:pointer}
+#menu .links a:hover,#menu .links button:hover{background:rgba(176,138,46,.7)}
+#menu .mx{position:absolute;top:18px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,234,210,.4);background:rgba(20,12,4,.45);color:#f5ead2;font-size:22px;cursor:pointer}
+[dir=rtl] #menu h2,[dir=rtl] #menu .mcap b{font-family:"AZW","Katibeh","Amiri",serif;font-weight:400}
+</style>
+</head>
+<body>
+<div id="stage"><div class="bg" id="bgA"><img alt=""></div><div class="bg" id="bgB"><img alt=""></div><canvas id="dust"></canvas><div id="vig"></div></div>
+<div id="ldr" aria-live="polite"><i></i><span></span></div>
+<div id="top"><button type="button" id="chbtn"></button><span class="t" id="ttl"></span><span id="langsel"></span><button type="button" class="shaklbtn keep-shakl" style="display:none" aria-pressed="false" title="إظهار التشكيل أو إخفاؤه">تَشْكِيل</button><button type="button" id="snd">🔈</button><button type="button" data-guide data-icon="1">ⓘ</button></div>
+<div id="cap" class="hide"><small id="cnt"></small><h1 id="stitle"></h1></div>
+<button class="nav" id="prev" type="button">‹</button><button class="nav" id="next" type="button">›</button>
+<div id="dots"></div><div id="hint" data-t="imm_hint"></div>
+<div id="veil"></div>
+<div id="scroll"><button id="roll" type="button"><span class="paper"></span><span class="rl"></span><b class="lbl" id="lbl"></b></button><div class="scroll-txt" id="txt" tabindex="0"></div><button id="x" type="button" aria-label="×">×</button></div>
+<div id="menu" role="dialog" aria-modal="true"><button class="mx" id="mx" type="button" aria-label="×">×</button><div class="mw"><div class="k">السيرة النبوية</div><h2 id="mtitle"></h2><p class="sub" id="msub"></p>
+<div class="tl" id="mtl"></div><div class="chs" id="mchs"></div><div class="mcap" id="mcap"></div><div class="eleg" id="meleg"></div>
+<div class="links"><a href="court.html" id="mcourt" data-t="short_btn"></a><a href="arabie.html" data-t="big_map"></a><button type="button" id="mintro" data-t="imm_intro"></button><button type="button" class="fbopen" data-t="fb_btn"></button></div></div></div>
+<div id="fb" role="dialog" aria-modal="true" hidden><div class="fbw"><button type="button" class="fbx" aria-label="×">×</button><h2 data-t="fb_title"></h2><p data-t="fb_intro"></p>
+<div class="fbst" role="radiogroup"></div><textarea id="fbm" rows="7"></textarea>
+<div class="fbb"><a id="fbsend" class="pill" target="_blank" rel="noopener" data-t="fb_send"></a><button type="button" id="fbcopy" class="pill" data-t="fb_copy"></button></div>
+<p class="fbad">al-oumma-al-wahida@protonmail.com</p><p class="fbn" data-t="fb_note"></p></div></div>
+<div id="viz" hidden><div class="vbar"><span id="vt"></span><span id="vtabs"></span><button type="button" id="vx" aria-label="×">×</button></div><div id="vbox"></div><p id="vtxt"></p></div>
+<p id="resw" hidden style="position:fixed;top:18px;inset-inline-start:18px;z-index:2147483000;margin:0"><button type="button" id="resume" style="background:rgba(20,12,6,.6);color:#f6ead0;border:1px solid rgba(246,234,208,.6);border-radius:20px;padding:6px 18px;cursor:pointer;font:500 15px 'Alegreya',serif;text-align:start">↻ <span id="resl"></span><small id="resd" style="display:block;opacity:.85;font-size:.85em"></small></button></p><div id="intro"><div><div class="k">السيرة النبوية</div><h2 id="ititle"></h2><p id="iacc"></p><button id="go" type="button" data-t="imm_enter">Entrer dans l'histoire</button><p style="margin-top:1em"><button type="button" data-guide style="background:rgba(20,12,4,.5);color:#f5ead2;border:1px solid rgba(245,234,210,.45);border-radius:20px;padding:6px 16px;cursor:pointer;font:inherit;font-size:.9em">ⓘ <span></span></button></p></div></div>
+<script src="i18n.js"></script>
+<script src="mobile.js"></script>
+<script src="guide-data.js"></script>
+<script src="guide.js"></script>
+<script src="shakl.js"></script>
+<script src="videos.js"></script>
+<script>(()=>{const l=document.getElementById('ldr');l.querySelector('span').textContent=T('loading');let k=0;window.SIRA_READY=()=>{if(k++)return;l.classList.add('off');setTimeout(()=>l.remove(),700)};setTimeout(window.SIRA_READY,12000)})();</script>
+<script src="ambiance.js"></script>
+<script src="illus.js"></script>
+<script src="ouverture.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
+let C=null,IDX=[],S=[],cur=0,front=$('bgA'),back=$('bgB'),kb=0,opened=false;
+const pad=n=>String(n).padStart(2,'0');
+function imgFor(n,k){const id=pad(n)+'_'+k;if(SCENES.includes(id))return 'sc:'+id;
+ for(let j=k-1;j>=0;j--){const x=pad(n)+'_'+j;if(SCENES.includes(x))return 'sc:'+x}
+ const f=SCENES.find(x=>x.startsWith(pad(n)+'_'));if(f)return 'sc:'+f;
+ const l=ILLUS[n];return l?'img/lieux/'+l+'.webp':'img/lieux/makka_nuit.webp'}
+let want='';
+function setBg(src){want=src;if(src.startsWith('sc:')){SCURL(src.slice(3)).then(u=>{if(want===src)setBg2(u)});return}setBg2(src)}
+function setBg2(src){const im=back.querySelector('img');let done=0;const go=()=>{if(done++)return;im.onload=null;window.SIRA_READY&&SIRA_READY();back.className='bg k'+(kb++%4)+' on';front.classList.remove('on');[front,back]=[back,front]};
+ if(front.querySelector('img').getAttribute('src')===src&&front.classList.contains('on'))return;
+ im.onload=go;im.src=src;if(im.complete&&im.naturalWidth)go()}
+// versets cités dans le texte : (36:9) → bouton écouter
+const VR=/\((\d{1,3}):(\d{1,3}(?:-\d{1,3})?)\)/g;
+const IC_P='<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.3 11 6 3.2 10.7z"/></svg>',IC_S='<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>';
+const withVerses=s=>E(s).replace(VR,(m,a,b)=>`<span class="vref">(${a}:${b}) <button type="button" class="play" data-ref="${a}:${b}">${IC_P}</button></span>`);
+const GR=g=>{const U=SIRA_UI[LANG]||{},n=U.gr_n||{},t=U.gr_g||{},rt=['ar','fa','ur'].includes(LANG);return String(g).split(/;\s*/).map(p=>{const i=p.indexOf(':');if(i<0)return t[p.trim()]||p;const a=p.slice(0,i).trim(),b=p.slice(i+1).trim(),m=b.match(/^Sahih Muslim\s*\((\d+)\)$/);return (n[a]||a)+(LANG==='fr'?' : ':': ')+(m?(t['Sahih Muslim']||'Sahih Muslim')+' '+m[1]:(t[b]||b))}).join(rt?'؛ ':LANG==='fr'?' ; ':'; ')};
+function build(){const sc=C.scenes.map((s,k)=>({kind:'s',t:s.t,img:[...new Set([imgFor(C.n,k),...(SCENES.includes(pad(C.n)+'_'+k+'b')?['sc:'+pad(C.n)+'_'+k+'b']:[])])],html:`<h2>${E(s.t)}</h2>${s.p.map(p=>`<p>${withVerses(p)}</p>`).join('')}${s.src?`<p class="src">${E(BK(s.src))}</p>`:''}`}));
+ const i=IDX.findIndex(x=>x.n===C.n),nx=IDX[i+1];
+ const last=sc.length?sc[sc.length-1].img.slice(-1)[0]:imgFor(C.n,0),Q=LANG==='fr'?['« ',' »']:['“','”'];
+ const pick=k=>{const ks=SCENES.filter(x=>x.startsWith(pad(C.n)+'_'));return ks.length?'sc:'+ks[k%ks.length]:last};
+ const ul=a=>a&&a.length?`<ul>${a.map(d=>`<li>${E(d)}</li>`).join('')}</ul>`:'';
+ const X=(kind,t,html,k)=>sc.push({kind,t,img:[pick(k)],html:`<h2>${E(t)}</h2>`+html});
+ if(C.jours&&C.jours.length)X('x',T('h_days'),C.jours.map(d=>`<p><b>${E(d[0])}</b> ${E(d[1])}</p>`).join(''),7);
+ {const bt=[[`map`,T('map3d_btn')],[`big`,T('big_map')]];if(C.kaaba)bt.push(['kaaba',T('h_kaaba3d')]);if(C.mosquee){bt.push(['mosq',T('h_mosque3d')]);bt.push(['mimg',T('h_mosque_img')])}
+  X('x',T('where').replace(/^[^\p{L}]+/u,'').replace(/\s*:\s*$/,''),`<p>${(C.lieux||[]).map(id=>E(PL(id))).join(' · ')}</p><div class="btnrow">${bt.map(([k,t])=>`<a href="#" data-viz="${k}">${E(t)}</a>`).join('')}</div>`,8)}
+ if(C.versets&&C.versets.length)X('x',T('h_verses'),C.versets.map(v=>`<div class="v"><p class="ar">${E(v.ar)}</p>${v.fr?`<p>${Q[0]}${E(v.fr)}${Q[1]} <span class="vref">(${E(v.ref)}) <button type="button" class="play" data-ref="${E(v.ref)}">${IC_P}</button></span></p>`:`<p><span class="vref">(${E(v.ref)}) <button type="button" class="play" data-ref="${E(v.ref)}">${IC_P}</button></span></p>`}${v.note?`<p class="g">${E(v.note)}</p>`:''}</div>`).join('')+`<p class="src">${E(T('verses_credit',{tr:SIRA_TRN[LANG]}))}</p>`,0);
+ if(C.n===37){const R=[[1,4],[2,2],[3,2],[4,2],[5,2],[6,2],[7,1]],AR=LANG==='ar';X('x',T('h_adhan'),`<p class="vref"><button type="button" class="play" data-src="audio/adhan.mp3">${IC_P}</button> ${E(T('adhan_credit'))}</p>`+R.map(([k,n])=>`<div class="v"><p class="ar">${E(SIRA_UI.ar['adh_'+k])} <span class="vref">×${n}</span></p>${AR?'':`<p>${E(T('adh_'+k))}</p>`}</div>`).join('')+`<p class="g">${E(T('adhan_fajr'))}</p>`,1)}
+ if(C.hadiths&&C.hadiths.length)X('x',T('h_hadiths'),C.hadiths.map(x=>`<div class="v"><p><b>${E(BK(x.livre))}</b>${x.rawi?' · '+E(x.rawi):''}</p><p>${E(x.sujet)}</p>${x.grade?`<p class="g">${E(T('grades'))} ${E(GR(x.grade))}</p>`:''}</div>`).join(''),1);
+ if(C.personnages&&C.personnages.length)X('x',T('h_persons'),C.personnages.map(p=>`<div class="v"><p><b>${E(p.nom)}</b> · <i>${E(p.role)}</i></p><p>${E(p.p)}</p></div>`).join(''),2);
+ if((C.divergences&&C.divergences.length)||(C.faibles&&C.faibles.length))X('x',T('h_div'),ul(C.divergences)+(C.faibles&&C.faibles.length?`<h3>${E(T('h_weak'))}</h3>`+C.faibles.map(f=>`<p><b>${E(f.t)}.</b> ${E(f.p)}</p>`).join(''):''),3);
+ X('x',T('h_lessons'),ul(C.lecons)+(C.regles&&C.regles.length?`<h3>${E(T('h_rules'))}</h3>`+ul(C.regles):'')+(C.appli&&C.appli.length?`<h3>${E(T('h_inapp'))}</h3>`+ul(C.appli):''),4);
+ if(C.moi)X('x',T('h_me'),`<p>${E(C.moi)}</p>`,5);
+ const SHUF=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const QZ=(a,lv)=>a.map((q,k)=>`<div class="qz" data-lv="${lv}" ${lv>1?'hidden':''}><p><b>${k+1}. ${E(q.q)}</b></p><div class="qc" data-ok="${q.ok}">${SHUF(q.c.map((x,j)=>`<button type="button" data-j="${j}">${E(x)}</button>`)).join('')}</div><p class="ex" hidden>${E(BK(q.ex))}</p></div>`).join('');
+ if(C.quiz&&C.quiz.length)X('x',T('h_quiz'),`<div class="lvl"><button type="button" data-lv="1" aria-pressed="true">${E(T('level1'))}</button>${C.quiz2&&C.quiz2.length?`<button type="button" data-lv="2" aria-pressed="false">${E(T('level2'))}</button>`:''}</div>${QZ(C.quiz,1)}${QZ(C.quiz2||[],2)}<p class="score"></p>`,6);
+ sc.push({kind:'end',t:T('imm_end'),img:[last],html:`<h2>${E(T('h_sources'))}</h2>${ul(C.sources)}${C.suite?`<p><i>${E(C.suite)}</i></p>`:''}<div class="btnrow">${window.SIRA_VIDBTN?SIRA_VIDBTN(C.n):''}${nx?`<a href="#ch-${nx.n}">${T('imm_next')} · ${E(nx.t)}</a>`:''}<a href="court.html#ch-${C.n}">${T('short_btn')}</a><button type="button" class="fbopen">${T('fb_btn')}</button></div>`});
+ S=sc;$('dots').innerHTML=S.map((_,k)=>`<i data-k="${k}"></i>`).join('')}
+let sub=0,subT=null,autoT=null;
+function show(k,auto){clearTimeout(autoT);stopAudio();closeScroll();cur=Math.max(0,Math.min(S.length-1,k));const s=S[cur];setTimeout(()=>window.spSave&&spSave(),0);if(window.SIRA_AMB_SCENE&&C)SIRA_AMB_SCENE(C.n,s.kind==='s'?cur:null);sub=0;clearInterval(subT);setBg(s.img[0]);
+ if(s.img.length>1)subT=setInterval(()=>{sub=(sub+1)%s.img.length;setBg(s.img[sub])},14000);
+ const cap=$('cap');cap.classList.add('hide');setTimeout(()=>{$('cnt').textContent=s.kind==='s'?T('imm_scene',{i:cur+1,n:C.scenes.length}):'';$('stitle').innerHTML=E(s.t);cap.classList.remove('hide')},700);
+ $('txt').innerHTML=s.html+`<div class="pnav">${cur?`<button type="button" data-nav="-1">${RTL?'›':'‹'} ${E(T('nav_prev'))}</button>`:''}${cur<S.length-1?`<button type="button" data-nav="1">${E(T('nav_next'))} ${RTL?'‹':'›'}</button>`:''}</div><nav class="toc">${S.map((x,k)=>x.kind==='s'?'':`<button type="button" data-go="${k}"${k===cur?' aria-current="true"':''}>${E(x.kind==='end'?T('h_sources'):x.t)}</button>`).join('')}</nav>`;$('txt').scrollTop=0;$('lbl').textContent=s.kind==='s'?T('imm_open'):s.kind==='end'?T('h_sources'):s.t;
+ document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));
+ $('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<S.length-1?'visible':'hidden';
+ if(auto){const k0=cur;autoT=setTimeout(()=>{if(cur===k0&&!menuOn)openScroll()},3200)}
+ const nx=S[cur+1];if(nx){const q=nx.img[0];if(q.startsWith('sc:'))SCURL(q.slice(3));else{const p=new Image();p.src=q}}}
+function openScroll(){if(opened)return;opened=true;setTimeout(()=>window.spSave&&spSave(),0);$('scroll').classList.add('open');$('veil').classList.add('on');$('cap').classList.add('hide');setTimeout(()=>$('txt').focus({preventScroll:true}),900)}
+function closeScroll(){if(!opened)return;opened=false;setTimeout(()=>window.spSave&&spSave(),0);$('scroll').classList.remove('open');$('veil').classList.remove('on');$('cap').classList.remove('hide')}
+$('roll').onclick=openScroll;$('x').onclick=$('veil').onclick=()=>{clearTimeout(autoT);closeScroll()};
+$('prev').onclick=()=>show(cur-1,true);$('next').onclick=()=>show(cur+1,true);
+$('dots').onclick=e=>{const d=e.target.closest('i');if(d)show(+d.dataset.k,true)};
+addEventListener('keydown',e=>{if(!$('intro').classList.contains('gone')||menuOn||!C||!$('viz').hidden)return;const rtl=document.documentElement.dir==='rtl';
+ if(e.key==='Escape')closeScroll();else if(e.key===' '&&!opened){e.preventDefault();openScroll()}
+ else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(opened&&e.target.closest&&e.target.closest('input,textarea'))){const t=cur+((e.key==='ArrowRight')!==rtl?1:-1);if(t>=0&&t<S.length)show(t,true)}});
+// parallaxe légère à la souris
+addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);$('stage').style.transform=`translate(${-x*14}px,${-y*10}px)`});
+// poussière dorée
+(function(){const c=$('dust'),g=c.getContext('2d');let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+ for(let i=0;i<140;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,vx:(Math.random()*.3+.05)/1000,vy:(Math.random()-.6)*.12/1000,a:Math.random()*.6+.2,f:Math.random()*6});
+ (function fr(t){g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy+Math.sin(t/2000+p.f)*.00008;if(p.x>1.02)p.x=-.02;if(p.y<-.02)p.y=1.02;if(p.y>1.02)p.y=-.02;const tw=.6+.4*Math.sin(t/700+p.f);g.globalAlpha=p.a*tw;g.fillStyle='#ffe2a0';g.beginPath();g.arc(p.x*W,p.y*H,p.r,0,7);g.fill()}requestAnimationFrame(fr)})(0)})();
+// audio des versets (même méthode que la lecture complète)
+const au=new Audio();let q=[],btn=null,AIDX=null;const PK={};
+const ids=r=>{const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(r);if(!m)return[];const o=[];for(let a=+m[2];a<=+(m[3]||m[2]);a++)o.push(String(m[1]).padStart(3,'0')+String(a).padStart(3,'0'));return o};
+function stopAudio(){au.pause();q=[];if(window.SIRA_AMB_DUCK)SIRA_AMB_DUCK(false);if(btn){btn.setAttribute('aria-pressed','false');btn.innerHTML=IC_P}btn=null}
+const blobFor=async id=>{AIDX=AIDX||await fetch('audio/index.json').then(r=>r.json());const e=AIDX[id];if(!e)return null;PK[e[0]]=PK[e[0]]||fetch('audio/s'+e[0]+'.mp3').then(r=>r.arrayBuffer());const b=await PK[e[0]];return URL.createObjectURL(new Blob([b.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}))};
+const nextA=async()=>{if(!q.length){stopAudio();return}const b0=btn,id=q.shift();let u=null;try{u=id.startsWith('src:')?id.slice(4):await blobFor(id)}catch(e){}if(btn!==b0)return;if(!u){nextA();return}au.src=u;au.play().catch(stopAudio)};
+au.addEventListener('ended',nextA);
+$('txt').addEventListener('click',e=>{
+ const vz=e.target.closest('[data-viz]');if(vz){e.preventDefault();viz(vz.dataset.viz);return}
+ const nv=e.target.closest('.pnav button');if(nv){show(cur+(+nv.dataset.nav),true);return}
+ const g=e.target.closest('.toc button');if(g){show(+g.dataset.go);setTimeout(openScroll,350);return}
+ const l=e.target.closest('.lvl button');if(l){for(const x of l.parentElement.children)x.setAttribute('aria-pressed',x===l);$('txt').querySelectorAll('.qz').forEach(q=>q.hidden=q.dataset.lv!==l.dataset.lv);$('txt').querySelector('.score').textContent='';return}
+ const qb=e.target.closest('.qc button');if(qb){const box=qb.parentElement;if(box.dataset.done)return;box.dataset.done=qb.dataset.j;for(const x of box.children){x.classList.add(x.dataset.j===box.dataset.ok?'ok':'ko');if(x===qb)x.classList.add('pick')}box.nextElementSibling.hidden=false;
+  const lv=box.parentElement.dataset.lv,qs=[...$('txt').querySelectorAll(`.qz[data-lv="${lv}"] .qc`)],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length)$('txt').querySelector('.score').textContent=T('score',{a:d.filter(x=>x.dataset.done===x.dataset.ok).length,b:qs.length});return}const b=e.target.closest('.play');if(!b)return;if(btn===b){stopAudio();return}stopAudio();btn=b;b.setAttribute('aria-pressed','true');b.innerHTML=IC_S;if(window.SIRA_AMB_DUCK)SIRA_AMB_DUCK(true);q=b.dataset.src?['src:'+b.dataset.src]:ids(b.dataset.ref);nextA()});
+// son d'ambiance
+let sOn=false;const sb=$('snd');const sl=()=>sb.textContent=sOn?'🔊':'🔈';
+sb.onclick=()=>{const a=$('ambbtn');if(a)a.click();sOn=!sOn;sl()};
+$('go').onclick=()=>{$('intro').classList.add('gone');if(window.SIRA_AMB_ON){SIRA_AMB_ON();sOn=true;sl()}show(0)};
+async function load(){const n=parseInt((location.hash.match(/ch-(\d+)/)||[])[1]||'1');C=await SIRA.chap(n);if(window.SIRA_AMB)SIRA_AMB(n);
+ document.title='Sîra · '+C.titre;$('ttl').innerHTML=E(T('chapter_n',{n:C.n})+' · '+C.titre);
+ build();$('ititle').innerHTML=E(C.titre);$('iacc').innerHTML=E(C.accroche||C.intro||'');setBg(S[0].img[0]);
+ if(/ch-/.test(location.hash)&&$('resw'))$('resw').hidden=true;if($('intro').classList.contains('gone')){const k=RPK;RPK=0;show(Math.min(k||0,S.length-1));if(RPO){RPO=0;setTimeout(()=>{openScroll();setTimeout(()=>{$('txt').scrollTop=RPY;RPY=0},950)},400)}}}
+let RPK=0,RPY=0,RPO=0;const RS={fr:"Reprendre là où je me suis arrêté",ar:"تابِعْ من حيث توقّفت",en:"Resume where I left off",nl:"Verdergaan waar ik was gebleven",es:"Continuar donde lo dejé",pt:"Continuar de onde parei",ur:"جہاں چھوڑا تھا وہیں سے جاری رکھیں",id:"Lanjutkan dari terakhir dibaca",tr:"Kaldığım yerden devam et",bn:"যেখানে থেমেছিলাম সেখান থেকে চালিয়ে যান",ms:"Sambung dari tempat terakhir",ru:"Продолжить с того места, где я остановился",fa:"ادامه از جایی که متوقف شدم",ha:"Ci gaba daga inda na tsaya",sw:"Endelea pale nilipoishia",de:"Dort weitermachen, wo ich aufgehört habe"};
+const SPOS=()=>{try{return JSON.parse(localStorage.getItem('sira_pos')||'null')}catch(e){return null}};
+function spSave(){if(!C)return;try{localStorage.setItem('sira_pos',JSON.stringify({n:C.n,k:cur,y:$('txt').scrollTop,o:opened,t:C.titre}))}catch(e){}}
+$('txt').addEventListener('scroll',()=>{clearTimeout(spSave.t);spSave.t=setTimeout(spSave,400)},{passive:true});
+(function(){const p=SPOS(),w=$('resw');if(!w||!p||!p.n||/ch-/.test(location.hash)||(p.n===1&&!p.k))return;$('resl').textContent=RS[LANG]||RS.en;$('resd').textContent=T('chapter_n',{n:p.n})+(p.t?' · '+p.t:'');w.hidden=false;$('resume').onclick=()=>{w.hidden=true;RPK=p.k||0;RPY=p.y||0;RPO=p.o;const o=document.getElementById('ouvwrap');if(o){o.style.opacity=0;o.style.pointerEvents='none';setTimeout(()=>o.remove(),900)}if(window.closeMenu)try{closeMenu()}catch(e){}$('intro').classList.add('gone');if(location.hash==='#ch-'+p.n)load();else location.hash='#ch-'+p.n}})();
+if(document.documentElement.dir==='rtl'){$('prev').textContent='›';$('next').textContent='‹'}
+try{sOn=localStorage.getItem('sira_amb')==='1'}catch(e){}sl();
+const P={mak:["La Mecque",39.83,21.42],mad:["Médine",39.61,24.47],taif:["Tâ'if",40.42,21.27],badr:["Badr",38.79,23.78],uhud:["Uhud",39.61,24.5],khay:["Khaybar",39.29,25.7],tab:["Tabûk",36.57,28.38],hud:["al-Hudaybiya",39.62,21.44],muta:["Mu'ta",35.7,31.07],hun:["Hunayn",40.08,21.47],bos:["Bosra (Shâm)",36.48,32.52],hab:["Abyssinie",38.72,14.13],thawr:["Thawr",39.85,21.38],hira:["Hirâ'",39.86,21.46],quba:["Qubâ'",39.62,24.44],yem:["Yémen",44.19,15.37],quds:["Jérusalem",35.23,31.78],sad:["Banû Sa'd",40.3,21.0],mus:["al-Muraysî'",39.1,22.4],riq:["Dhât ar-Riqâ'",41.0,25.0],maj:["Bi'r Ma'ûna",40.9,23.7],mina:["Minâ",39.89,21.41],abwa:["al-Abwâ'",39.08,23.08],daws:["Daws",41.47,20.0],nakhla:["Nakhla",40.06,21.6],raji:["ar-Rajî'",39.3,22.0],dum:["Dûmat al-Jandal",39.87,29.81],qarad:["Dhû Qarad",39.9,24.75],najran:["Najrân",44.13,17.49],bahr:["Bahreïn",50.5,26.0],arafa:["'Arafa",39.98,21.35],jirana:["al-Ji'râna",39.95,21.56],fadak:["Fadak",40.1,25.9],usfan:["'Usfân",39.47,21.82],qudayd:["Qudayd",39.16,22.47],juhfa:["al-Juhfa",39.15,22.7],sif:["Sîf al-Bahr",38.7,23.6],yamama:["al-Yamâma",46.8,24.2],misr:["Égypte",32.6,29.6],hims:["Homs",36.7,34.7]};for(const k in P)P[k][0]=PL(k);const Q=LANG==='fr'?['« ',' »']:['“','”'];
+// ---------- carte, Ka'ba et mosquée (calque plein écran) ----------
+const VL={};const vload=src=>VL[src]=VL[src]||new Promise((ok,ko)=>{const a=document.createElement('script');a.src=src;a.onload=ok;a.onerror=ko;document.head.appendChild(a)});
+const v3=()=>window.THREE?Promise.resolve():vload('three.min.js');
+function viz(k){if(k==='big'){location.href='arabie.html#ch-'+C.n;return}
+ closeScroll();const box=$('vbox');box.innerHTML='<p class="g">'+E(T('loading_3d'))+'</p>';$('vtabs').innerHTML='';$('vtxt').textContent='';$('viz').hidden=false;const fail=()=>box.innerHTML='<p class="g">'+E(T('load_3d_err'))+'</p>';
+ if(k==='map'){$('vt').textContent=T('map3d_btn');const on=(C.lieux||[]).filter(id=>P[id]);
+  Promise.all([v3(),window.GEO?0:vload('carte-data.js')]).then(()=>vload('carte3d.js')).then(()=>{box.innerHTML='';Carte3D(box,{lieux:on.map(id=>[PL(id),P[id][1],P[id][2]]),chemin:C.chemin,etoile:C.trajet==='etoile',routes:((window.GEO&&GEO.routes)||[]).map(r=>[((SIRA_UI[LANG]||{}).geo||{})[r[0]]||r[0],...r.slice(1)]),txt:{survol:T('map3d_fly'),stop:T('map3d_stop'),vue:T('map3d_view'),aide:T('map3d_help')}})}).catch(fail)}
+ else if(k==='kaaba'){$('vt').textContent=T('h_kaaba3d');const go=m=>{$('vtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===m));$('vtxt').textContent=T('kaaba_'+m);box.innerHTML='';try{Kaaba(box,m)}catch(e){fail()}};
+  $('vtabs').innerHTML=['ibrahim','quraysh'].map(m=>`<button type="button" data-k="${m}">${E(T('kaaba_tab_'+m))}</button>`).join(' ');$('vtabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};
+  v3().then(()=>vload('kaaba.js')).then(()=>go(C.kaaba==='quraysh'?'quraysh':'ibrahim')).catch(fail)}
+ else if(k==='mosq'){$('vt').textContent=T('h_mosque3d');$('vtxt').textContent=T('mosque3d_note');v3().then(()=>vload('mosquee.js')).then(()=>{box.innerHTML='';try{Mosquee(box)}catch(e){fail()}}).catch(fail)}
+ else if(k==='mimg'){$('vt').textContent=T('h_mosque_img');$('vtxt').textContent=T('mosque_img_note');const MI=x=>((SIRA_UI[LANG].mimg||{})[x])||SIRA_UI.fr.mimg[x];
+  box.innerHTML=`<div class="gal">${['aerienne','cour','minbar','suffa','entree','minbar-proche','chambre-aisha'].map(x=>`<figure><img src="img/m-${x}.webp" alt="${E(MI(x))}" loading="lazy"><figcaption>${E(MI(x))}</figcaption></figure>`).join('')}</div>`}}
+function vclose(){$('viz').hidden=true;$('vbox').innerHTML=''}
+$('vx').onclick=vclose;addEventListener('keydown',e=>{if(!$('viz').hidden&&e.key==='Escape'){e.stopImmediatePropagation();vclose()}},true);
+// ---------- menu des chapitres ----------
+let PLAN=[],menuOn=false;
+const ERA2=p=>!p?'e2':p.e===5?'e5':p.e===0?'e0':p.e===1?'e1':'e2';
+function buildMenu(){$('mtitle').innerHTML=E(T('title'));$('msub').textContent=T('ouv_end');$('chbtn').textContent=T('chapters_aria');
+ const F=IDX.filter(x=>(PLAN[x.n-1]||{}).e!==5),nF=F.length,pos=n=>(F.findIndex(x=>x.n===n)+.5)/nF*100;
+ const col={e0:'#e9dfc3',e1:'#7a5a3c',e2:'#0e5a3a'};
+ $('mtl').innerHTML=`<div class="bar">${F.map(x=>`<i style="width:${100/nF}%;background:${col[ERA2(PLAN[x.n-1])]}"></i>`).join('')}</div>`+
+  [[3,'ev_birth','570'],[12,'ev_nubuwwa','610'],[35,'ev_hijra','622'],[90,'ev_death','632']].map(([n,k,y],j)=>`<a class="ev${j===1?' ev2':''}" href="#ch-${n}" style="${RTL?'right':'left'}:${pos(n)}%"><b>${E(T(k))} <i>· ${y}</i></b></a>`).join('');
+ $('mchs').innerHTML=IDX.map(x=>`<a class="${ERA2(PLAN[x.n-1])}" href="#ch-${x.n}" data-n="${x.n}">${x.n}</a>`).join('');
+ $('meleg').innerHTML=[['e0','before_mission'],['e1','makkah'],['e2','madinah'],['e5','portraits']].map(([c,k])=>`<span><i class="${c}"></i>${E(T(k))}</span>`).join('');
+ const capOf=n=>{const x=IDX.find(y=>y.n===+n);$('mcap').innerHTML=x?`<b>${E(T('chapter_n',{n:x.n}))} · ${E(x.t)}</b><span>${E(x.d||'')}</span>`:''};
+ $('mchs').addEventListener('mouseover',e=>{const a=e.target.closest('a');if(a)capOf(a.dataset.n)});
+ $('mchs').addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)capOf(a.dataset.n)});
+ $('menu').addEventListener('click',e=>{const a=e.target.closest('a[href^="#ch-"]');if(!a)return;if(!$('intro').classList.contains('gone'))return;
+  if(window.SIRA_AMB_ON&&localStorage.getItem('sira_amb')!=='0'){SIRA_AMB_ON();sOn=true;sl()}});
+ $('mx').onclick=()=>{if(C)closeMenu()};$('chbtn').onclick=openMenu;
+ $('mintro').onclick=()=>{location.hash='';location.reload()}}
+function openMenu(){menuOn=true;document.body.classList.add('mopen');stopAudio();closeScroll();$('menu').classList.add('on');$('mx').style.display=C?'':'none';
+ document.querySelectorAll('#mchs a').forEach(a=>a.classList.toggle('cur',!!C&&+a.dataset.n===C.n));
+ if(C){$('mcourt').href='court.html#ch-'+C.n}
+ if(!C)setBg('img/lieux/makka_nuit.webp')}
+function closeMenu(){menuOn=false;document.body.classList.remove('mopen');$('menu').classList.remove('on')}
+addEventListener('keydown',e=>{if(menuOn&&e.key==='Escape'&&C){e.stopImmediatePropagation();closeMenu()}},true);
+addEventListener('hashchange',()=>{if(/ch-/.test(location.hash)){vclose();closeMenu();$('intro').classList.add('gone');load()}});
+const HASH=/ch-\d+/.test(location.hash);
+if(!HASH){$('intro').classList.add('gone');window.OUV_HOST={done:()=>{if(IDX.length)openMenu();else window._menuWait=1}}}
+Promise.all([SIRA.index(),fetch('data/plan.json').then(r=>r.json()).catch(()=>[])]).then(([d,p])=>{IDX=d;PLAN=p;buildMenu();
+ if(HASH)load();else if(window._menuWait)openMenu();else setBg('img/lieux/makka_nuit.webp')});
+</script>
+<script>(()=>{const F=document.getElementById('fb'),M=document.getElementById('fbm'),st=F.querySelector('.fbst'),A='al-oumma-al-wahida@protonmail.com';let n=0;
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+'/5');b.onclick=()=>{n=i;[...st.children].forEach((x,j)=>{x.classList.toggle('on',j<i);x.setAttribute('aria-checked',j===i-1)});upd()};st.appendChild(b)}
+const upd=()=>{const ch=(location.hash.match(/ch-(\d+)/)||[])[1];const body=(n?T('fb_stars')+' : '+'★'.repeat(n)+'☆'.repeat(5-n)+'\n':'')+(ch?'#ch-'+ch+'\n':'')+'\n'+M.value;document.getElementById('fbsend').href='mailto:'+A+'?subject='+encodeURIComponent(T('fb_subject')+' ('+(document.documentElement.lang||'')+')')+'&body='+encodeURIComponent(body)};
+M.addEventListener('input',upd);
+const open=()=>{F.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));M.placeholder=T('fb_ph');st.setAttribute('aria-label',T('fb_stars'));upd();F.hidden=false;M.focus()};
+const close=()=>{F.hidden=true};F.querySelector('.fbx').onclick=close;F.addEventListener('click',e=>{if(e.target===F)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!F.hidden){e.stopPropagation();close()}},true);
+document.getElementById('fbcopy').onclick=async e=>{try{await navigator.clipboard.writeText(A)}catch(x){const t=document.createElement('textarea');t.value=A;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}e.target.textContent=T('fb_copied');setTimeout(()=>e.target.textContent=T('fb_copy'),2000)};
+document.addEventListener('click',e=>{if(e.target.closest('.fbopen'))open()});})();</script>
+</body>
+</html>

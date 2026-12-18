@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="itqan4all.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sîra courte (appli)</title>
+<meta name="claude:search" content="Version courte de la sîra (vie du Prophète) pour une application mobile : 99 chapitres à lire en 5 à 8 minutes, avec carte, date, verset récité, hadiths, leçon et quiz.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="i18n.js"></script>
+<script src="mobile.js"></script>
+<script src="guide-data.js"></script>
+<script src="guide.js"></script>
+<script src="shakl.js"></script>
+<script src="videos.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9dcbc,#16120c);--pap:light-dark(#f7eed8,#2a2118);--ink:light-dark(#2e2012,#efe2c4);--mut:light-dark(#6b5538,#bfa983);--lap:light-dark(#1f4e8c,#8fb6ef);--sie:light-dark(#a3471d,#e08a5c);--line:light-dark(#d8c69e,#4a3b29);--sea:light-dark(#c9d6d2,#18262b);--land:light-dark(#e6d3a8,#3a2e20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding:24px 16px}
+.phone{max-width:430px;margin:0 auto;background:var(--pap);border:10px solid light-dark(#2e2012,#0b0906);border-radius:38px;overflow:hidden;box-shadow:0 20px 50px #0004}
+.top{background:var(--lap);color:#fff;padding:18px 20px 16px}
+.top small{opacity:.85}
+h1{font:700 30px/1.05 "Cormorant Garamond",serif;margin:4px 0 0}
+.in{padding:18px 20px 26px}
+h2{font:700 15px "Alegreya Sans";color:var(--sie);margin:22px 0 6px}
+p{margin:0 0 12px}
+.time{display:inline-block;background:#fff3;border-radius:20px;padding:2px 10px;font-size:14px;margin-top:8px}
+.v{border-left:3px solid var(--lap);padding-left:12px}
+.v .ar{font-family:"AZW","Scheherazade New",Amiri,serif;direction:rtl;font-size:25px;line-height:1.9;margin-bottom:4px}
+.v .fr{font-family:"AZW",Amiri,serif;font-size:17px}
+.h{border-bottom:1px solid var(--line);padding:8px 0;font-size:16px}
+.h b{color:var(--lap)}
+.tag{display:inline-block;border:1px solid var(--lap);color:var(--lap);border-radius:20px;padding:4px 12px;margin:3px 4px 0 0;font-size:15px}
+.moi{background:var(--bg);border-radius:10px;padding:12px 14px}
+.qz{display:grid;gap:6px}
+.qz button{min-height:44px;text-align:left;padding:0 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:16px "Alegreya Sans";cursor:pointer}
+.qz button.ok{background:var(--lap);border-color:var(--lap);color:#fff}
+.qz button.ko{opacity:.55;text-decoration:line-through}
+.ex{font-size:15px;color:var(--mut)}
+.site{display:block;text-align:center;margin-top:22px;padding:12px;border-radius:10px;background:var(--sie);color:#fff;font-weight:700;text-decoration:none}
+.note{max-width:430px;margin:16px auto 0;font-size:15px;color:var(--mut);text-align:center}
+.when{padding:14px 20px 0}
+.date{display:inline-block;background:var(--sie);color:#fff;border-radius:6px;padding:4px 12px;font:700 18px "Cormorant Garamond",serif}
+.mini{position:relative;height:34px;margin-top:8px}
+.mini .bar{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) 0 26%,var(--mut) 26% 58%,var(--lap) 58%)}
+.mini .pin{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sie);border:3px solid var(--pap)}
+.mini span{position:absolute;top:22px;font-size:12px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+details.where{margin:10px 20px 0;border:1px solid var(--line);border-radius:8px}
+details.where summary{cursor:pointer;padding:8px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;font-size:16px}
+details.where svg{display:block;width:100%;height:auto;border-top:1px solid var(--line)}
+details.where .cap{font-size:13px;color:var(--mut);margin:6px 12px 10px}
+:root{--rf:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--rf:brightness(.62)}}:root[data-theme=dark]{--rf:brightness(.62)}
+.relief{filter:var(--rf)}
+.mapbox{position:relative}.mapbox svg{cursor:grab;display:block}.mapbox svg.pan{touch-action:none}.mapbox svg:active{cursor:grabbing}
+.zbar{position:absolute;right:8px;top:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:color-mix(in srgb,var(--pap) 85%,transparent);border:1px solid var(--line);border-radius:22px;padding:6px 4px;z-index:2;max-height:260px}
+.zbar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--pap);color:var(--ink);font:700 20px/1 system-ui;cursor:pointer}
+.zbar input{writing-mode:vertical-lr;direction:rtl;flex:1;width:26px;min-height:80px;accent-color:var(--sie);cursor:pointer}
+.zbar{top:6px;bottom:6px;right:6px}.zbar button{width:30px;height:30px;font-size:18px}
+
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink);margin:8px 12px 0}.leg .li{display:inline-flex;align-items:center;gap:5px}.leg svg{width:34px!important;height:12px!important;border:0!important;display:inline-block!important;flex:none}
+.chs{max-width:430px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:4px}.chs a{min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--pap)}.chs a.on{background:var(--sie);color:#fff;border-color:var(--sie)}.chs a.off{opacity:.4}
+.hook{font-style:italic;border-left:3px solid var(--sie);padding-left:12px;font-size:18px}
+.suite{margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.suite b{color:var(--sie)}.suite p{font-style:italic;margin:4px 0 8px}.suite a{color:var(--sie);font-weight:700}
+.play{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--lap);background:transparent;color:var(--lap);font:600 15px "Alegreya Sans";cursor:pointer;margin-bottom:6px}
+.qz{margin-bottom:6px}
+.shaklbtn[aria-pressed=true]{background:#e8d29a}#langsel{display:block;text-align:center;margin:8px 0}#langsel select{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 10px}
+[dir=rtl] body{font-family:"AZW","Scheherazade New",Amiri,serif;font-size:21px;line-height:1.85}[dir=rtl] h1,[dir=rtl] h2{font-family:"AZW","Katibeh",Amiri,serif;font-weight:400}[dir=rtl] .phone{text-align:right}[dir=rtl] .mapbox,[dir=rtl] .mini{direction:ltr}[dir=rtl] .qz button{text-align:right}[dir=rtl] .hook{border-left:0;border-right:4px solid var(--sie);padding-left:0;padding-right:14px}
+</style>
+<link rel="stylesheet" href="parchemin.css">
+<script src="ambiance.js" defer></script>
+<script src="taille.js" defer></script>
+<script src="illus.js"></script>
+</head>
+<body>
+<p class="btns"><a id="long" class="pill" href="index.html" data-t="long_btn">Version longue</a> <span id="langsel"></span> <button type="button" class="pill shaklbtn keep-shakl" style="display:none" aria-pressed="false" title="إظهار التشكيل أو إخفاؤه">تَشْكِيل</button> <span class="tz"></span></p>
+<nav class="chs" id="chs" data-ta="chapters_aria"></nav>
+<div class="phone">
+<div class="top"><small id="kick"></small><h1 id="ttl"></h1><span class="time" id="time"></span></div>
+<div class="when"><span class="date" id="date"></span><div class="mini" id="mini" aria-hidden="true"></div></div>
+<details class="where"><summary><span data-t="where">🗺️ Où ça se passe :</span> <span id="lieux"></span></summary><div class="mapbox"><div class="zbar" data-ta="map_zoom_bar"><button type="button" data-z="1" data-ta="zoom_in">+</button><input type="range" id="zr" min="1" max="6" step="0.25" value="1" data-ta="zoom_level"><button type="button" data-z="-1" data-ta="zoom_out">−</button></div><svg id="map" viewBox="0 0 1000 1010" role="img" data-ta="map_aria"></svg></div><div class="leg" id="leg"></div><p class="cap" data-t="map_cap_short"></p></details>
+<div id="ill"></div><div class="in" id="in"></div>
+</div>
+<p class="note" data-t="short_note"></p>
+<script src="carte-data.js"></script>
+<script>
+{const RELIEF='relief.webp';
+const P={mak:["La Mecque",39.83,21.42],mad:["Médine",39.61,24.47],taif:["Tâ'if",40.42,21.27],badr:["Badr",38.79,23.78],uhud:["Uhud",39.61,24.5],khay:["Khaybar",39.29,25.7],tab:["Tabûk",36.57,28.38],hud:["al-Hudaybiya",39.62,21.44],muta:["Mu'ta",35.7,31.07],hun:["Hunayn",40.08,21.47],bos:["Bosra (Shâm)",36.48,32.52],hab:["Abyssinie",38.72,14.13],thawr:["Thawr",39.85,21.38],hira:["Hirâ'",39.86,21.46],quba:["Qubâ'",39.62,24.44],yem:["Yémen",44.19,15.37],quds:["Jérusalem",35.23,31.78],sad:["Banû Sa'd",40.3,21.0],mus:["al-Muraysî'",39.1,22.4],riq:["Dhât ar-Riqâ'",41.0,25.0],maj:["Bi'r Ma'ûna",40.9,23.7],mina:["Minâ",39.89,21.41],abwa:["al-Abwâ'",39.08,23.08],daws:["Daws",41.47,20.0],nakhla:["Nakhla",40.06,21.6],raji:["ar-Rajî'",39.3,22.0],dum:["Dûmat al-Jandal",39.87,29.81],qarad:["Dhû Qarad",39.9,24.75],najran:["Najrân",44.13,17.49],bahr:["Bahreïn",50.5,26.0],arafa:["'Arafa",39.98,21.35],jirana:["al-Ji'râna",39.95,21.56],fadak:["Fadak",40.1,25.9],usfan:["'Usfân",39.47,21.82],qudayd:["Qudayd",39.16,22.47],juhfa:["al-Juhfa",39.15,22.7],sif:["Sîf al-Bahr",38.7,23.6],yamama:["al-Yamâma",46.8,24.2],misr:["Égypte",32.6,29.6],hims:["Homs",36.7,34.7]};for(const k in P)P[k][0]=PL(k);
+const lo=32,hi=56,la1=33.5,K=1000/((hi-lo)*Math.cos(22*Math.PI/180));
+const xy=(x,y)=>[((x-lo)*Math.cos(22*Math.PI/180)*K).toFixed(1),((la1-y)*K).toFixed(1)];
+const poly=a=>a.map(p=>xy(p[0],p[1]).join(',')).join(' ');
+const AR=[[34.9,29.5],[35.5,28],[36.6,26],[37.5,24.5],[38.5,23],[39.2,21.5],[40,20],[41,18.5],[42.5,16.5],[43,14.5],[43.4,12.7],[45,13],[48.5,14],[52,15.8],[55.5,17.5],[56,18],[56,26.3],[55,25],[54,24.2],[52,24],[51.6,25.2],[51.5,26.1],[51,24.6],[50.2,25.8],[49.5,27],[48.5,28.5],[48,29.5],[47.5,31],[47.5,33.5],[35.2,33.5],[34.9,32],[34.3,31.3],[32.6,30.9],[32.6,29.9],[33,29],[34.2,27.8]];
+const AF=[[32,31.3],[32.3,31.2],[32.6,29.9],[33.6,27.5],[35,24.5],[36.5,22],[37.3,19.5],[38.5,18],[39.5,15.5],[41,14],[42.7,12.5],[43.3,11.5],[43.4,11],[32,11]];
+let ZOOM=true,LAST=[],UZ=1,UC=null,VB=[0,0,1000,1010];
+function carte(ids,star,ch,nom){LAST=[ids,star,ch,nom];const on=ids.filter(id=>P[id]);
+ const pts=on.map(id=>xy(P[id][1],P[id][2]).map(Number));
+ let vb=[0,0,1000,1010];
+ if(ZOOM&&pts.length){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const w=Math.max(x1-x0+260,420),h=Math.max(y1-y0+200,w*0.75);const cx=(x0+x1)/2+60,cy=(y0+y1)/2;
+  if(w<900)vb=[cx-w/2,cy-h/2,w,h];}
+ if(UZ>1||UC){const w=vb[2]/UZ,h=vb[3]/UZ;let c=UC||(pts.length?[(Math.min(...pts.map(p=>p[0]))+Math.max(...pts.map(p=>p[0])))/2,(Math.min(...pts.map(p=>p[1]))+Math.max(...pts.map(p=>p[1])))/2]:[vb[0]+vb[2]/2,vb[1]+vb[3]/2]);c=[Math.min(1100,Math.max(-120,c[0])),Math.min(1100,Math.max(-110,c[1]))];UC=c;vb=[c[0]-w/2,c[1]-h/2,w,h];}
+ VB=vb;
+ const f=vb[2]/1000,svg=document.getElementById('map');svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
+ const K2=Math.min(2.4,Math.max(1,700/(svg.clientWidth||700))),g=window.GEO,Z=f*K2,occ=[...pts.map(p=>[p[0]-24*f,p[1]-24*f,48*f+200*f,48*f]),...['mak','mad','taif','badr','khay','tab','hab','bos','quds','yem','muta'].map(id=>{const [px,py]=xy(P[id][1],P[id][2]).map(Number);return [px-8*f,py-12*f,110*f,24*f]})],free=(x,y,w,h)=>{if(occ.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]))return false;occ.push([x,y,w,h]);return true},lab=(t,x,y,sz,col,ex='')=>!free(x-2*Z,y-sz,String(t).length*sz*0.55+4*Z,sz*1.25)?'':`<text x="${x}" y="${y}" font-size="${sz}" fill="${col}" paint-order="stroke" stroke="var(--land)" stroke-opacity=".8" stroke-width="${4*Z}" ${ex}>${t}</text>`;
+ let s=`<rect x="-500" y="-500" width="2000" height="2000" fill="#b7c9c8"/><image class="relief" href="${RELIEF}" x="${g.img.x}" y="${g.img.y}" width="${g.img.w}" height="${g.img.h}" preserveAspectRatio="none"/>`+(f<0.75?(g.det||[]).map(d=>`<image class="relief" href="${d[0]}" x="${d[1]}" y="${d[2]}" width="${d[3]}" height="${d[4]}" preserveAspectRatio="none"/>`).join(''):'');
+ for(const [n,x,y,r] of g.seas){const [px,py]=xy(x,y);s+=`<text x="${px}" y="${py}" font-size="${22*Z}" fill="#4d6a70" font-style="italic" text-anchor="middle" transform="rotate(${r} ${px} ${py})">${n}</text>`;}
+ for(const [n,x,y,r] of g.regions){const [px,py]=xy(x,y);s+=`<text x="${px}" y="${py}" font-size="${24*Z}" fill="#6b4a2a" fill-opacity=".55" letter-spacing="${6*Z}" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle" transform="rotate(${r} ${px} ${py})">${n}</text>`;}
+ for(const [n,x,y] of g.harras){const [px,py]=xy(x,y);s+=`<text x="${px}" y="${py}" font-size="${15*Z}" fill="#3b2c22" fill-opacity=".7" font-style="italic" text-anchor="middle">${n}</text>`;}
+ for(const [n,pts] of g.wadis)s+=`<polyline points="${pts.map(p=>xy(p[0],p[1]).join(',')).join(' ')}" fill="none" stroke="#5b8fa8" stroke-width="${2*Z}" stroke-opacity=".8" stroke-linejoin="round"><title>${n}</title></polyline>`;
+ for(const [n,pts] of g.routes){const H=n.startsWith('Darb');s+=`<polyline points="${pts.map(p=>xy(p[0],p[1]).join(',')).join(' ')}" fill="none" stroke="${H?'#1f7a4a':'#7a5230'}" stroke-width="${(H?3.2:2)*Z}" stroke-dasharray="${H?(n.includes('Fur')?`${9*Z} ${5*Z}`:'none'):`${2*Z} ${5*Z}`}" stroke-linecap="round" stroke-opacity=".85"><title>${n}</title></polyline>`;}
+ const det=f<0.62;
+ if(det){for(const [n,pts] of g.wadis){const m=pts[Math.floor(pts.length/2)],[px,py]=xy(m[0],m[1]);s+=lab(n,+px+6*Z,+py-6*Z,13*Z,'#3f7390','font-style="italic"');}
+  for(const [n,[x,y]] of Object.entries(g.wells)){const [px,py]=xy(x,y);const L=lab(n,+px+7*Z,+py+4*Z,13*Z,'#2f5f78');if(L)s+=`<circle cx="${px}" cy="${py}" r="${4.5*Z}" fill="#fff" stroke="#3f7390" stroke-width="${2*Z}"/>`+L;}
+  for(const [n,[x,y]] of Object.entries(g.mts)){const [px,py]=xy(x,y);const L=lab(n,+px+8*Z,+py+4*Z,13*Z,'#5a3d26');if(L)s+=`<path d="M${px} ${+py-7*Z}l${6*Z} ${11*Z}h${-12*Z}z" fill="#5a3d26"/>`+L;}}
+ for(const [n,[x,y]] of Object.entries(g.towns)){if(!det&&!['al-Hijr',"Taymâ'",'Fayd','al-Hîra','Damas','Gaza','Ayla',"Ma'rib","San'â'",'Hajar'].includes(n))continue;const [px,py]=xy(x,y);const L=lab(n,+px+7*Z,+py+5*Z,(det?14:15)*Z,'#3b2c22');if(L)s+=`<rect x="${+px-3.5*Z}" y="${+py-3.5*Z}" width="${7*Z}" height="${7*Z}" fill="#3b2c22"/>`+L;}
+ if(on.length>1)s+=star?pts.slice(1).map(p=>`<line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${p[0]}" y2="${p[1]}" stroke="#c0392b" stroke-width="${4.5*f}" stroke-dasharray="${10*f} ${8*f}" stroke-linecap="round"/>`).join(''):`<polyline points="${(ch?ch.map(p=>xy(p[0],p[1]).join(',')):pts.map(p=>p.join(','))).join(' ')}" fill="none" stroke="#c0392b" stroke-width="${4.5*f}" stroke-dasharray="${10*f} ${8*f}" stroke-linecap="round"/>`;
+ const base=['mak','mad','taif','badr','khay','tab','hab','bos','quds','yem','muta'],bp=[];
+ for(const id of base.filter(b=>!on.includes(b))){const [n,x,y]=P[id],[px,py]=xy(x,y);if(pts.concat(bp).some(p=>Math.hypot(p[0]-px,p[1]-py)<70*f))continue;bp.push([+px,+py]);
+  s+=`<circle cx="${px}" cy="${py}" r="${6*f}" fill="var(--mut)" stroke="var(--pap)" stroke-width="${2*f}"/><text x="${+px+12*f}" y="${+py+7*f}" font-size="${20*f}" fill="var(--mut)" paint-order="stroke" stroke="var(--land)" stroke-width="${5*f}">${n}</text>`;}
+ const fs=30*f,placed=[];
+ on.forEach((id,i)=>{const [px,py]=pts[i];s+=`<circle cx="${px}" cy="${py}" r="${22*f}" fill="none" stroke="var(--sie)" stroke-width="${2*f}" opacity=".6"/><circle cx="${px}" cy="${py}" r="${12*f}" fill="var(--sie)" stroke="var(--pap)" stroke-width="${3*f}"/>`;});
+ on.forEach((id,i)=>{const [px,py]=pts[i];let lx=px+28*f,ly=py+fs*0.35;
+  while(placed.some(([qx,qy])=>Math.abs(qy-ly)<fs*1.05&&Math.abs(qx-lx)<260*f))ly+=fs*1.1;placed.push([lx,ly]);
+  if(Math.abs(ly-py-fs*0.35)>1)s+=`<line x1="${px}" y1="${py}" x2="${lx-4*f}" y2="${ly-fs*0.35}" stroke="var(--sie)" stroke-width="${1.5*f}"/>`;
+  s+=`<text x="${lx}" y="${ly}" font-size="${fs}" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="${6*f}">${P[id][0]}</text>`;});
+ svg.innerHTML=s;
+ const lg=document.getElementById('leg');if(lg){const it=(sw,t)=>`<span class="li"><svg width="34" height="12" aria-hidden="true">${sw}</svg>${t}</span>`;
+  lg.innerHTML=it('<line x1="2" y1="6" x2="32" y2="6" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="7 5"/>',nom||T('leg_route'))+it('<line x1="2" y1="6" x2="32" y2="6" stroke="#1f7a4a" stroke-width="3"/>',T('leg_usual'))+it('<line x1="2" y1="6" x2="32" y2="6" stroke="#1f7a4a" stroke-width="3" stroke-dasharray="7 4"/>',T('leg_other'))+it('<line x1="2" y1="6" x2="32" y2="6" stroke="#7a5230" stroke-width="2" stroke-dasharray="2 4"/>',T('leg_caravan'))+it('<line x1="2" y1="6" x2="32" y2="6" stroke="#5b8fa8" stroke-width="2"/>',T('leg_wadis'))+it('<circle cx="17" cy="6" r="4" fill="#fff" stroke="#3f7390" stroke-width="2"/>',T('leg_wells'))+it('<circle cx="17" cy="6" r="5" fill="var(--sie)"/>',T('leg_places'));}
+}
+
+
+const Q=LANG==='fr'?['« ',' »']:['“','”'];const E=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const segs=[[-60,-13,0,26],[-13,0,26,58],[0,11,58,100]],pos=y=>{for(const [a,b,p,q] of segs)if(y<=b)return p+(Math.max(y,a)-a)/(b-a)*(q-p);return 100};
+let IDX=[],PLAN=[];const ST='https://itqan4all.com/sira/';
+async function go(){const n=+(location.hash.match(/ch-(\d+)/)||[0,35])[1];if(window.SIRA_AMB)SIRA_AMB(n);{const a=document.getElementById('long');if(a)a.href='index.html#ch-'+n;}const k=String(n).padStart(2,'0');
+ const inn=document.getElementById('in');
+ document.getElementById('chs').innerHTML=IDX.map(x=>`<a href="#ch-${x.n}" class="${ERA(PLAN[x.n-1])} ${x.n===n?'on':''}${x.court?'':' off'}" title="${E(x.t)}">${x.n}</a>`).join('')+ERA_LEG();
+ let c,s;try{[c,s]=await Promise.all([SIRA.chap(n),SIRA.court(n)])}catch(e){inn.innerHTML='<p>'+E(T('short_missing'))+'</p>';return}
+ const pl=PLAN[n-1]||{y:0,l:[],e:0};const w=s.recit.join(' ').split(/\s+/).length;
+ document.getElementById('kick').textContent=T('chapter_n',{n});document.getElementById('ttl').textContent=c.titre;document.getElementById('time').textContent=T('reading_time',{n:Math.max(4,Math.round(w/150)+2)});
+ document.getElementById('date').textContent=c.date;document.getElementById('ill').innerHTML=window.ILL?ILL(n):'';
+ document.getElementById('mini').innerHTML=`<div class="bar"></div>${pl.e===5?'':`<div class="pin" style="left:${pos(pl.y)}%"></div>`}<span style="left:13%">${T('before_mission')}</span><span style="left:42%">${T('makkah')}</span><span style="left:79%">${T('madinah')}</span>${MINI_EV(pos,PLAN,n=>'#ch-'+n)}`;
+ const ids=[...new Set([...(c.lieux||[]),...pl.l])];document.getElementById('lieux').textContent=ids.filter(i=>P[i]).map(i=>P[i][0]).join(RTL?'، ':', ')||PL('mak');
+ UZ=1;UC=null;document.getElementById('zr').value=1;carte(ids,c.trajet==='etoile',c.chemin,c.chemin_nom);
+ const v=c.versets[s.v||0],hs=(s.h||[]).map(r=>c.hadiths.find(x=>x.ref===r)).filter(Boolean),q=(c.quiz||[]).slice(0,3);
+ inn.innerHTML=(c.accroche?`<p class="hook">${E(c.accroche)}</p>`:'')+`<h2>${T('h_story')}</h2>${s.recit.map((p,i)=>`<p>${E(p)}</p>`+(i===Math.floor((s.recit.length-1)/2)&&window.SCN1?SCN1(n):'')).join('')}`
+ +(v?`<h2>${T('h_verse')}</h2><div class="v"><button type="button" class="play" data-ref="${E(v.ref)}">${T('listen')}</button><p class="ar">${E(v.ar)}</p>${v.fr?`<p class="fr">${Q[0]}${E(v.fr)}${Q[1]} (${E(v.ref)})</p>`:''}</div>`:'')
+ +(hs.length?`<h2>${T('h_hadiths')}</h2>${hs.map(x=>`<div class="h"><b>${E(BK(x.livre||x.ref))}</b> · ${E(x.sujet)}</div>`).join('')}`:'')
+ +(c.appli&&c.appli.length?`<h2>${T('h_inapp')}</h2>${c.appli.map(t=>`<span class="tag">${E(t)}</span>`).join('')}`:'')
+ +`<h2>${T('h_me')}</h2><div class="moi">${E(c.moi)}</div>`
+ +`<h2>${T('h_quiz')}</h2>${q.map((x,i)=>`<p>${i+1}. ${E(x.q)}</p><div class="qz">${((a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})(x.c.map((t,j)=>`<button type="button" data-ok="${j===x.ok?1:0}">${E(t)}</button>`)).join('')}</div><p class="ex" hidden>${E(BK(x.ex))}</p>`).join('')}`
+ +(c.suite?`<div class="suite"><b>${T('next_chapter')}</b><p>${E(c.suite)}</p>${n<99?`<a href="#ch-${n+1}">${T('read_more')}</a>`:''}</div>`:'')
+ +`<a class="site" href="index.html#ch-${n}">${T('full_version')}</a>`+(window.SIRA_VIDBTN?SIRA_VIDBTN(n,'site'):'');
+ scrollTo(0,0);}
+document.addEventListener('click',e=>{const b=e.target.closest('.qz button');if(!b)return;const q=b.parentElement;if(q.dataset.done)return;q.dataset.done=1;for(const x of q.children)x.classList.add(x.dataset.ok==='1'?'ok':'ko');q.nextElementSibling.hidden=false;});
+addEventListener('hashchange',go);
+Promise.all([SIRA.index(),fetch('data/plan.json').then(r=>r.json()),fetch('data/court/liste.json').then(r=>r.json()).catch(()=>[])]).then(([d,p,l])=>{IDX=d.map(x=>({...x,court:l.includes(x.n)}));PLAN=p;go()});
+function zset(z){UZ=Math.min(6,Math.max(1,z));document.getElementById('zr').value=UZ;document.getElementById('map').classList.toggle('pan',UZ>1);carte(...LAST);}
+document.getElementById('zr').addEventListener('input',e=>zset(+e.target.value));
+document.querySelectorAll('.zbar button').forEach(b=>b.onclick=()=>zset(UZ*(b.dataset.z>0?1.5:1/1.5)));
+const m=document.getElementById('map');let st=null,raf=0;
+m.addEventListener('pointerdown',e=>{if(UZ<=1)return;st=[e.clientX,e.clientY,VB[0]+VB[2]/2,VB[1]+VB[3]/2,VB[2]/m.clientWidth];m.setPointerCapture(e.pointerId);});
+m.addEventListener('pointermove',e=>{if(!st)return;UC=[st[2]-(e.clientX-st[0])*st[4],st[3]-(e.clientY-st[1])*st[4]];if(!raf)raf=requestAnimationFrame(()=>{raf=0;carte(...LAST)});});
+const up=()=>{st=null};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+document.querySelector('details.where').addEventListener('toggle',()=>carte(...LAST));}
+</script>
+<script>
+{const au=new Audio();let q=[],btn=null;
+const ids=r=>{const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(r);if(!m)return[];const o=[];for(let a=+m[2];a<=+(m[3]||m[2]);a++)o.push(String(m[1]).padStart(3,'0')+String(a).padStart(3,'0'));return o};
+const stop=()=>{au.pause();q=[];if(window.SIRA_AMB_DUCK)SIRA_AMB_DUCK(false);while(URLS.length>40)URL.revokeObjectURL(URLS.shift());if(btn){btn.setAttribute('aria-pressed','false');btn.textContent=T('listen');}btn=null};
+let AIDX=null;const PK={},URLS=[];
+const blobFor=async id=>{AIDX=AIDX||await fetch('audio/index.json').then(r=>r.json());const e=AIDX[id];if(!e)return null;PK[e[0]]=PK[e[0]]||fetch('audio/s'+e[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});const buf=await PK[e[0]];const u=URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}));URLS.push(u);return u};
+const next=async()=>{if(!q.length){stop();return}const b0=btn,id=q.shift();let u=null;try{u=await blobFor(id)}catch(e){}if(btn!==b0)return;if(!u){next();return}au.src=u;au.play().catch(stop)};
+au.addEventListener('ended',next);
+au.addEventListener('error',()=>{if(btn)next()});
+document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;if(btn===b){stop();return}stop();btn=b;b.setAttribute('aria-pressed','true');b.textContent=T('stop');if(window.SIRA_AMB_DUCK)SIRA_AMB_DUCK(true);q=ids(b.dataset.ref);next()});
+addEventListener('hashchange',stop);}
+</script>
+</body>
+</html>
