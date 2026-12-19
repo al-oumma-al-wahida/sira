@@ -143,7 +143,7 @@ async function go(){const n=+(location.hash.match(/ch-(\d+)/)||[0,35])[1];if(win
  UZ=1;UC=null;document.getElementById('zr').value=1;carte(ids,c.trajet==='etoile',c.chemin,c.chemin_nom);
  const v=c.versets[s.v||0],hs=(s.h||[]).map(r=>c.hadiths.find(x=>x.ref===r)).filter(Boolean),q=(c.quiz||[]).slice(0,3);
  inn.innerHTML=(c.accroche?`<p class="hook">${E(c.accroche)}</p>`:'')+`<h2>${T('h_story')}</h2>${s.recit.map((p,i)=>`<p>${E(p)}</p>`+(i===Math.floor((s.recit.length-1)/2)&&window.SCN1?SCN1(n):'')).join('')}`
- +(v?`<h2>${T('h_verse')}</h2><div class="v"><button type="button" class="play" data-ref="${E(v.ref)}">${T('listen')}</button><p class="ar">${E(v.ar)}</p>${v.fr?`<p class="fr">${Q[0]}${E(v.fr)}${Q[1]} (${E(v.ref)})</p>`:''}</div>`:'')
+ +(v?`<h2>${T('h_verse')}</h2><div class="v"><button type="button" class="play" data-ref="${E(v.ref)}">${T('listen')}</button><p class="ar">﴿${E(v.ar)}﴾</p>${v.fr?`<p class="fr">${Q[0]}${E(v.fr)}${Q[1]} (${E(v.ref)})</p>`:''}</div>`:'')
  +(hs.length?`<h2>${T('h_hadiths')}</h2>${hs.map(x=>`<div class="h"><b>${E(BK(x.livre||x.ref))}</b> · ${E(x.sujet)}</div>`).join('')}`:'')
  +(c.appli&&c.appli.length?`<h2>${T('h_inapp')}</h2>${c.appli.map(t=>`<span class="tag">${E(t)}</span>`).join('')}`:'')
  +`<h2>${T('h_me')}</h2><div class="moi">${E(c.moi)}</div>`
